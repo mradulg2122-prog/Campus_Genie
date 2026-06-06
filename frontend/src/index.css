@@ -1,0 +1,184 @@
+/* ============================================================
+   index.css — Global styles for CampusGenie
+   Tailwind directives + custom global styles
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts are loaded in index.html ─────────────────── */
+
+/* ── Base resets & global defaults ──────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --color-brand: #7c3aed;
+    --color-accent: #06b6d4;
+    --color-surface-dark: #040406;
+    --color-card-dark: #0c0b14;
+    --scrollbar-width: 6px;
+    --scrollbar-color: rgba(124, 58, 237, 0.3);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-surface-dark);
+    color: #f0edff;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+  ::-webkit-scrollbar-track {
+    background: #1a1730;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-color);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 58, 237, 0.5);
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(124, 58, 237, 0.4);
+    color: #f0edff;
+  }
+
+  /* Focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ── Reusable component classes ─────────────────────────────── */
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply bg-black/40 border border-white/10 backdrop-blur-md rounded-2xl;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Glass card elevated */
+  .glass-card-elevated {
+    @apply bg-black/60 border border-white/15 rounded-2xl shadow-card-dark;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Brand gradient button */
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white;
+    @apply bg-gradient-brand shadow-brand-md transition-all duration-200;
+    @apply hover:shadow-brand-lg hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium;
+    @apply text-brand-300 border border-brand-500/30 transition-all duration-200;
+    @apply hover:bg-brand-500/10 hover:border-brand-400/50;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-white/5;
+    background: rgba(12, 11, 20, 0.5);
+    color: #ffffff;
+    @apply placeholder:text-white/30;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500/40;
+    @apply transition-all duration-200;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-2xl font-display font-bold text-white;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-brand;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .badge-brand {
+    @apply badge bg-brand-500/20 text-brand-300 border border-brand-500/30;
+  }
+  .badge-accent {
+    @apply badge bg-accent-500/20 text-accent-300 border border-accent-500/30;
+  }
+  .badge-success {
+    @apply badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30;
+  }
+  .badge-warning {
+    @apply badge bg-amber-500/20 text-amber-300 border border-amber-500/30;
+  }
+  .badge-danger {
+    @apply badge bg-red-500/20 text-red-300 border border-red-500/30;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply rounded-xl bg-surface-dark-elevated animate-pulse;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-surface-dark-border my-4;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+}
+
+/* ── Custom utilities ────────────────────────────────────────── */
+@layer utilities {
+  /* Hide scrollbar but keep scroll */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Glow effects */
+  .glow-brand { box-shadow: 0 0 30px rgba(124, 58, 237, 0.4); }
+  .glow-accent { box-shadow: 0 0 30px rgba(6, 182, 212, 0.4); }
+
+  /* Text shadow */
+  .text-shadow-brand { text-shadow: 0 0 20px rgba(124, 58, 237, 0.5); }
+}
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
